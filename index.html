@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset='utf-8'/>
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
 <title>yhirose's home page</title>
 </head>
 <style>
@@ -17,9 +18,6 @@ section {
 h1 {
   font-size: 24pt;
 }
-h3 {
-  margin-top: 32px;
-}
 p {
   margin: .6em;
 }
@@ -27,21 +25,20 @@ a {
   color: #67e8f9;
   text-decoration: none;
 }
-h2 a {
-  color: lightblue;
-  text-decoration: none;
-}
 strong {
   color: lightgreen;
 }
 pre {
-  margin-right: 64px;
-  padding: 0.4em;
+  margin: 16px 0;
+  padding: 12px;
+  overflow-x: auto;
+  border-radius: 4px;
   background-color: #555;
 }
 #content {
   margin: 64px auto;
-  width: 960px;
+  max-width: 1100px;
+  padding: 0 16px;
   line-height: 1.4em;
   color: #ccc;
 }
@@ -70,39 +67,481 @@ pre {
   border-top: 1px solid #3c3c3c;
   color: #555;
 }
+main { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 32px; }
+nav > ul { list-style: none; padding: 0; margin: 0; }
+nav > h2 { font-size: 10pt; color: #999; margin: 16px 0 4px; }
+nav > ul > li > a { display: block; padding: 2px 8px; border-radius: 4px; }
+nav > ul > li > a[aria-current] { background: #555; color: #fff; }
+@media (min-width: 701px) {
+  #detail { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow-y: auto; }
+}
+article h2 { margin-top: 8px; color: #fff; }
+.lead { color: lightgreen; }
+article p { margin: .6em 0; }
+article h4 { margin: 24px 0 4px; color: #fff; }
+article ul { margin: 0; padding-left: 20px; }
+@media (max-width: 700px) {
+  #content { margin-top: 16px; }
+  main { display: block; }
+  nav li > article { padding: 0 8px 8px; }
+}
 </style>
 <body>
 <div id="content">
 <section id="header">
 <h1>yhirose<span class="squote">'</span>s home page <span class="eyes">:</span><span class="lips">)</span></h1>
 </section>
-<section>
-<h2>open source software</h2>
+<main>
+<nav>
+<h2>C++ libraries</h2>
 <ul>
-<li><a href="https://github.com/yhirose/cpp-httplib">cpp-httplib</a> - C++11 header-only HTTP library</li>
-<li><a href="https://github.com/yhirose/cpp-peglib">cpp-peglib</a> - C++17 header-only PEG (Parsing Expression Grammars) library</li>
-<li><a href="https://github.com/yhirose/cpp-fstlib">cpp-fstlib</a> - C++17 header-only Minimal Acyclic Subsequential or Finite State Transducers</li>
-<li><a href="https://github.com/yhirose/cpp-unicodelib">cpp-unicodelib</a> - C++17 header-only Unicode library</li>
-<li><a href="https://github.com/yhirose/cpp-sqlitelib">cpp-sqlitelib</a> - C++11 header-only SQLite wrapper library</li>
-<li><a href="https://github.com/yhirose/cpp-linenoise">cpp-linenoise</a> - A single file multi-platform (Unix, Windows) C++ header-only linenoise-based readline library</li>
-<li><a href="https://github.com/yhirose/cpp-llamalib">cpp-llamalib</a> - C++17 single-file header-only wrapper for llama.cpp</li>
-<li><a href="https://github.com/yhirose/cpp-embedlib">cpp-embedlib</a> - C++20 CMake library for embedding files and directories into binaries</li>
-<li><a href="https://github.com/yhirose/cpp-regexlib">cpp-regexlib</a> - A grapheme-aware, linear-time (ReDoS-safe), single-header C++17 regex engine</li>
-<li><a href="https://github.com/yhirose/cpp-tensorlib">cpp-tensorlib</a> - C++17 header-only cross-platform tensor library with lazy evaluation and CPU/Metal/CUDA/WebGPU backends</li>
-<li><a href="https://github.com/yhirose/cpp-segmentlib">cpp-segmentlib</a> - C++ Japanese word segmentation library (KyTea/Vaporetto-compatible + custom MLP backend)</li>
-<li><a href="https://github.com/yhirose/cpp-liblinear">cpp-liblinear</a> - C++11 header-only wrapper for LIBLINEAR library</li>
-<li><a href="https://github.com/yhirose/cpp-mmaplib">cpp-mmaplib</a> - C++11 header-only memory mapped file library</li>
-<li><a href="https://github.com/yhirose/cpp-zipper">cpp-zipper</a> - A single file C++ header-only minizip wrapper library</li>
-<li><a href="https://github.com/yhirose/cpp-searchlib">cpp-searchlib</a> - C++17 header-only full-text search engine library (work in progress)</li>
-<li><a href="https://github.com/yhirose/pl0-jit-compiler">pl0-jit-compiler</a> - A tiny PL/0 JIT compiler in less than 900 LOC with LLVM and PEG parser</li>
-<li><a href="https://github.com/yhirose/culebra">culebra</a> - Culebra Programming Language</li>
-<li><a href="https://github.com/yhirose/docs-gen">docs-gen</a> - Zero-dependency static site generator for Markdown documentation</li>
-<li><a href="https://github.com/yhirose/retarget">Retarget</a> - Use an old Mac as an external display for another Mac over a Thunderbolt cable</li>
+<li><a href="#cpp-httplib">cpp-httplib</a></li>
+<li><a href="#cpp-peglib">cpp-peglib</a></li>
+<li><a href="#cpp-fstlib">cpp-fstlib</a></li>
+<li><a href="#cpp-unicodelib">cpp-unicodelib</a></li>
+<li><a href="#cpp-sqlitelib">cpp-sqlitelib</a></li>
+<li><a href="#cpp-linenoise">cpp-linenoise</a></li>
+<li><a href="#cpp-llamalib">cpp-llamalib</a></li>
+<li><a href="#cpp-embedlib">cpp-embedlib</a></li>
+<li><a href="#cpp-regexlib">cpp-regexlib</a></li>
+<li><a href="#cpp-tensorlib">cpp-tensorlib</a></li>
+<li><a href="#cpp-segmentlib">cpp-segmentlib</a></li>
+<li><a href="#cpp-liblinear">cpp-liblinear</a></li>
+<li><a href="#cpp-mmaplib">cpp-mmaplib</a></li>
+<li><a href="#cpp-zipper">cpp-zipper</a></li>
+<li><a href="#cpp-searchlib">cpp-searchlib</a></li>
 </ul>
-</section>
+<h2>Programming languages</h2>
+<ul>
+<li><a href="#pl0-jit-compiler">pl0-jit-compiler</a></li>
+<li><a href="#culebra">culebra</a></li>
+</ul>
+<h2>Tools and apps</h2>
+<ul>
+<li><a href="#docs-gen">docs-gen</a></li>
+<li><a href="#Retarget">Retarget</a></li>
+</ul>
+</nav>
+<div id="detail">
+<article id="cpp-httplib">
+<h2>cpp-httplib</h2>
+<p class="lead">C++11 header-only HTTP library</p>
+<p><a href="https://github.com/yhirose/cpp-httplib">GitHub</a> · <a href="https://yhirose.github.io/cpp-httplib/">Documentation</a></p>
+<p>Adding HTTP to a C++ program often means building and linking a large framework. cpp-httplib aims to make it as small a step as possible: copy one header, and a few lines give you a server or a client.</p>
+<p>It suits REST APIs, embedded admin pages, tools and tests. Supports TLS (OpenSSL, Mbed TLS, wolfSSL), WebSocket and Server-Sent Events. It uses blocking socket I/O and HTTP/1.1 only.</p>
+<pre><code>#include "httplib.h"
+
+int main() {
+  httplib::Server svr;
+  svr.Get("/hi", [](const httplib::Request &amp;, httplib::Response &amp;res) {
+    res.set_content("Hello World!", "text/plain");
+  });
+  svr.listen("0.0.0.0", 8080);
+}</code></pre>
+<h4>Used by</h4>
+<ul>
+<li><a href="https://github.com/yhirose/culebra">Culebra</a>: HTTP support in its standard library</li>
+<li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>: LLM inference engine</li>
+<li><a href="https://github.com/duckdb/duckdb">DuckDB</a>: analytical database</li>
+<li><a href="https://github.com/esphome/esphome">ESPHome</a>: firmware for smart home devices</li>
+</ul>
+</article>
+
+<article id="cpp-peglib">
+<h2>cpp-peglib</h2>
+<p class="lead">C++17 header-only PEG (Parsing Expression Grammars) library</p>
+<p><a href="https://github.com/yhirose/cpp-peglib">GitHub</a> · <a href="https://yhirose.github.io/cpp-peglib">PEG Playground</a></p>
+<p>For little languages, query filters and config formats, a hand-written parser is tedious and a parser generator adds a build step. With cpp-peglib you write a PEG grammar as a string and get a parser at run time.</p>
+<p>Semantic actions, AST generation, left recursion and error recovery are supported.</p>
+<pre><code>#include &lt;peglib.h&gt;
+
+int main() {
+  peg::parser parser(R"(
+    List   &lt;- Number (',' Number)*
+    Number &lt;- &lt; [0-9]+ &gt;
+    %whitespace &lt;- [ \t]*
+  )");
+
+  return parser.parse("1, 2, 3") ? 0 : 1;
+}</code></pre>
+<h4>Used by</h4>
+<ul>
+<li><a href="https://github.com/yhirose/culebra">Culebra</a>: programming language, for parsing</li>
+<li><a href="https://github.com/exaloop/codon">Codon</a>: Python compiler, using its own fork</li>
+<li><a href="https://github.com/Cockatrice/Cockatrice">Cockatrice</a>: virtual tabletop for card games</li>
+<li><a href="https://github.com/idaholab/moose">MOOSE</a>: physics simulation framework</li>
+</ul>
+</article>
+
+<article id="cpp-fstlib">
+<h2>cpp-fstlib</h2>
+<p class="lead">C++17 header-only Minimal Acyclic Subsequential or Finite State Transducers</p>
+<p><a href="https://github.com/yhirose/cpp-fstlib">GitHub</a></p>
+<p>A large dictionary held in an ordinary map costs a lot of memory and load time. cpp-fstlib compiles it into a compact finite state transducer that is searched as it is, with no loading step.</p>
+<p>It works as a map or a set, with prefix, predictive, fuzzy and spell-check searches.</p>
+<pre><code>#include &lt;fstlib.h&gt;
+#include &lt;sstream&gt;
+
+int main() {
+  std::vector&lt;std::pair&lt;std::string, uint32_t&gt;&gt; input = {
+      {"apple", 1}, {"banana", 2}};
+
+  std::stringstream out;
+  fst::compile&lt;uint32_t&gt;(input, out, true);
+
+  auto bytes = out.str();
+  fst::map&lt;uint32_t&gt; dict(bytes.data(), bytes.size());
+
+  return dict.contains("apple") ? 0 : 1;
+}</code></pre>
+<h4>Used by</h4>
+<ul>
+<li><a href="https://github.com/yhirose/culebra">Culebra</a>: programming language</li>
+<li><a href="https://github.com/yhirose/cpp-searchlib">cpp-searchlib</a>: full-text search engine</li>
+<li><a href="https://github.com/yhirose/cpp-segmentlib">cpp-segmentlib</a>: dictionary matching</li>
+</ul>
+</article>
+
+<article id="cpp-unicodelib">
+<h2>cpp-unicodelib</h2>
+<p class="lead">C++17 header-only Unicode library</p>
+<p><a href="https://github.com/yhirose/cpp-unicodelib">GitHub</a></p>
+<p>The C++ standard library says little about Unicode. cpp-unicodelib provides what text processing needs on top of code points.</p>
+<p>It covers character properties, case mapping, grapheme cluster segmentation and normalization, based on Unicode 18.0.0.</p>
+<pre><code>#include &lt;unicodelib.h&gt;
+
+int main() {
+  auto upper = unicode::to_uppercase(U"straße"); // U"STRASSE"
+  auto letter = unicode::is_letter(U'é');        // true
+  return letter &amp;&amp; upper == U"STRASSE" ? 0 : 1;
+}</code></pre>
+<h4>Used by</h4>
+<ul>
+<li><a href="https://github.com/SFML/SFML">SFML</a>: multimedia library</li>
+<li><a href="https://github.com/yhirose/culebra">Culebra</a>: programming language</li>
+<li><a href="https://github.com/yhirose/cpp-searchlib">cpp-searchlib</a>: full-text search engine</li>
+</ul>
+</article>
+
+<article id="cpp-sqlitelib">
+<h2>cpp-sqlitelib</h2>
+<p class="lead">C++11 header-only SQLite wrapper library</p>
+<p><a href="https://github.com/yhirose/cpp-sqlitelib">GitHub</a></p>
+<p>The SQLite C API takes many calls for a single query. cpp-sqlitelib wraps it so that a query is one line with typed results.</p>
+<p>It supports prepared statements, bound parameters and cursors.</p>
+<pre><code>#include &lt;sqlitelib.h&gt;
+
+int main() {
+  sqlitelib::Sqlite db("./test.db");
+  db.execute("CREATE TABLE IF NOT EXISTS people (name TEXT, age INTEGER)");
+  db.execute("INSERT INTO people VALUES (?, ?)", "john", 10);
+
+  auto rows = db.execute&lt;std::string, int&gt;("SELECT name, age FROM people");
+  return rows.empty() ? 1 : 0;
+}</code></pre>
+</article>
+
+<article id="cpp-linenoise">
+<h2>cpp-linenoise</h2>
+<p class="lead">A single file multi-platform (Unix, Windows) C++ header-only linenoise-based readline library</p>
+<p><a href="https://github.com/yhirose/cpp-linenoise">GitHub</a></p>
+<p>Interactive command line tools need line editing and history, and GNU readline is a heavy dependency with a GPL license. cpp-linenoise is a small single header alternative that also works on Windows.</p>
+<p>It is a C++ port of antirez's linenoise with full Unicode support, completion, hints and multi-line editing.</p>
+<pre><code>#include &lt;linenoise.hpp&gt;
+#include &lt;iostream&gt;
+
+int main() {
+  std::string line;
+  while (!linenoise::Readline("&gt; ", line)) {
+    std::cout &lt;&lt; line &lt;&lt; std::endl;
+    linenoise::AddHistory(line.c_str());
+  }
+}</code></pre>
+<h4>Used by</h4>
+<ul>
+<li><a href="https://github.com/yhirose/culebra">Culebra</a>: programming language</li>
+<li><a href="https://github.com/yhirose/monkey-cpp">monkey-cpp</a>: Monkey interpreter</li>
+</ul>
+</article>
+
+<article id="cpp-llamalib">
+<h2>cpp-llamalib</h2>
+<p class="lead">C++17 single-file header-only wrapper for llama.cpp</p>
+<p><a href="https://github.com/yhirose/cpp-llamalib">GitHub</a></p>
+<p>llama.cpp runs LLMs locally, but its API is low level. cpp-llamalib lets an application generate text and chat in a few lines.</p>
+<p>It offers chat sessions, streaming, grammar-constrained output and concurrent generation. You link against llama.cpp.</p>
+<pre><code>#include &lt;cpp-llamalib.h&gt;
+#include &lt;iostream&gt;
+
+int main() {
+  llamalib::Llama llm("model.gguf");
+
+  llm.chat("Write a haiku about the sea.", [](std::string_view token) {
+    std::cout &lt;&lt; token &lt;&lt; std::flush;
+    return true;
+  });
+}</code></pre>
+<h4>Used by</h4>
+<ul>
+<li><a href="https://github.com/yhirose/culebra">Culebra</a>: programming language</li>
+<li><a href="https://yhirose.github.io/cpp-httplib/en/llm-app/">Building a Desktop LLM App with cpp-httplib</a>: tutorial</li>
+</ul>
+</article>
+
+<article id="cpp-embedlib">
+<h2>cpp-embedlib</h2>
+<p class="lead">C++20 CMake library for embedding files and directories into binaries</p>
+<p><a href="https://github.com/yhirose/cpp-embedlib">GitHub</a></p>
+<p>A program that ships with web pages or other assets is easier to distribute as a single binary. cpp-embedlib embeds files and directories at build time.</p>
+<p>Reads are zero-copy, and it can serve the embedded files with cpp-httplib.</p>
+<pre><code># CMakeLists.txt
+cpp_embedlib_add(WebAssets
+    FOLDER    ${CMAKE_CURRENT_SOURCE_DIR}/www
+    NAMESPACE Web
+)
+target_link_libraries(my_project PRIVATE WebAssets)
+
+// main.cpp
+#include "WebAssets.h"
+
+auto it = Web::FS.find("index.html");</code></pre>
+<h4>Used by</h4>
+<ul>
+<li><a href="https://github.com/yhirose/culebra">Culebra</a>: programming language</li>
+<li><a href="https://yhirose.github.io/cpp-httplib/en/llm-app/">Building a Desktop LLM App with cpp-httplib</a>: tutorial</li>
+</ul>
+</article>
+
+<article id="cpp-regexlib">
+<h2>cpp-regexlib</h2>
+<p class="lead">A grapheme-aware, linear-time (ReDoS-safe), single-header C++17 regex engine</p>
+<p><a href="https://github.com/yhirose/cpp-regexlib">GitHub</a></p>
+<p>Backtracking regex engines can take exponential time on hostile input, and they treat an emoji as several characters. cpp-regexlib matches in linear time and works on grapheme clusters.</p>
+<p>It also offers a std::regex compatible API.</p>
+<pre><code>#include &lt;regexlib.h&gt;
+
+int main() {
+  reg::Regex re(R"((\w+)@(\w+))", reg::IgnoreCase);
+
+  auto m = re.search("contact alice@example today");
+  return m &amp;&amp; m.group(1).str() == "alice" ? 0 : 1;
+}</code></pre>
+<h4>Used by</h4>
+<ul>
+<li><a href="https://github.com/yhirose/culebra">Culebra</a>: programming language</li>
+</ul>
+</article>
+
+<article id="cpp-tensorlib">
+<h2>cpp-tensorlib</h2>
+<p class="lead">C++17 header-only cross-platform tensor library with lazy evaluation and CPU/Metal/CUDA/WebGPU backends</p>
+<p><a href="https://github.com/yhirose/cpp-tensorlib">GitHub</a></p>
+<p>Numerical code usually pulls in BLAS, cuBLAS or a large framework. cpp-tensorlib provides tensors on CPU and GPU from headers, with its own kernels and no third-party dependencies.</p>
+<p>Operations are evaluated lazily and fused, on CPU, Metal, CUDA and WebGPU.</p>
+<pre><code>#include &lt;tensorlib.h&gt;
+
+int main() {
+  auto a = tl::array::ones({1000, 1000});
+  auto b = tl::array::ones({1000, 1000});
+
+  auto c = a.dot(b) * 0.5f + 1.0f; // lazy
+  tl::eval(c);
+}</code></pre>
+<h4>Used by</h4>
+<ul>
+<li><a href="https://github.com/yhirose/culebra">Culebra</a>: its Tensor type</li>
+</ul>
+</article>
+
+<article id="cpp-segmentlib">
+<h2>cpp-segmentlib</h2>
+<p class="lead">C++ Japanese word segmentation library (KyTea/Vaporetto-compatible + custom MLP backend)</p>
+<p><a href="https://github.com/yhirose/cpp-segmentlib">GitHub</a></p>
+<p>Japanese text has no spaces between words, so search and analysis first need to split it. cpp-segmentlib does this without a lattice, deciding at each character boundary whether to split.</p>
+<p>It loads KyTea models, and also has its own small MLP model that is included in the repository.</p>
+<pre><code>#include &lt;segmentlib/segmenter.h&gt;
+
+int main() {
+  auto seg = segmentlib::Segmenter::load("model.mod");
+  if (!seg) { return 1; }
+
+  auto words = seg-&gt;tokenize("日本語の文を分割します。");
+  return words ? 0 : 1;
+}</code></pre>
+<h4>Used by</h4>
+<ul>
+<li><a href="https://github.com/yhirose/cpp-searchlib">cpp-searchlib</a>: Japanese word segmentation</li>
+</ul>
+</article>
+
+<article id="cpp-liblinear">
+<h2>cpp-liblinear</h2>
+<p class="lead">C++11 header-only wrapper for LIBLINEAR library</p>
+<p><a href="https://github.com/yhirose/cpp-liblinear">GitHub</a></p>
+<p>LIBLINEAR is a fast library for linear classification, with a C API. cpp-liblinear wraps it so that training data is built with C++ containers.</p>
+<p>It needs LIBLINEAR itself.</p>
+<pre><code>#include &lt;linear.hpp&gt;
+
+int main() {
+  linear::problem prob;
+  prob.begin_entry(1);
+  prob.add_feature(1, 0.5);
+  prob.end_entry();
+  prob.finish();
+
+  linear::model model;
+  return model.train(prob, linear::parameter()) ? 0 : 1;
+}</code></pre>
+</article>
+
+<article id="cpp-mmaplib">
+<h2>cpp-mmaplib</h2>
+<p class="lead">C++11 header-only memory mapped file library</p>
+<p><a href="https://github.com/yhirose/cpp-mmaplib">GitHub</a></p>
+<p>Reading a large file by mapping it into memory needs different code on each OS. cpp-mmaplib puts it behind one small class.</p>
+<pre><code>#include &lt;mmaplib.h&gt;
+#include &lt;iostream&gt;
+
+int main() {
+  mmaplib::mmap file("data.bin");
+  if (!file.is_open()) { return 1; }
+  std::cout &lt;&lt; file.size() &lt;&lt; " bytes" &lt;&lt; std::endl;
+}</code></pre>
+</article>
+
+<article id="cpp-zipper">
+<h2>cpp-zipper</h2>
+<p class="lead">A single file C++ header-only minizip wrapper library</p>
+<p><a href="https://github.com/yhirose/cpp-zipper">GitHub</a></p>
+<p>minizip is widely available but awkward to use. cpp-zipper wraps it for reading and writing ZIP archives.</p>
+<p>Archives can be files or bytes in memory. You link against minizip.</p>
+<pre><code>#include &lt;zipper.h&gt;
+
+int main() {
+  zipper::Zip zip("hello.zip");
+  zip.add_file("hello.txt", "Hello, world!");
+}</code></pre>
+<h4>Used by</h4>
+<ul>
+<li><a href="https://github.com/yhirose/culebra">Culebra</a>: programming language</li>
+</ul>
+</article>
+
+<article id="cpp-searchlib">
+<h2>cpp-searchlib</h2>
+<p class="lead">C++17 header-only full-text search engine library (work in progress)</p>
+<p><a href="https://github.com/yhirose/cpp-searchlib">GitHub</a></p>
+<p>For an application that needs search but not a search server, cpp-searchlib is a full-text search engine that lives inside the program. It is still a work in progress.</p>
+<p>It supports boolean, phrase, proximity and fuzzy queries, BM25 scoring and Japanese word segmentation.</p>
+<pre><code>#include &lt;searchlib.h&gt;
+
+using namespace searchlib;
+
+int main() {
+  auto normalizer = [](const auto &amp;s) { return unicode::to_lowercase(s); };
+
+  InMemoryInvertedIndex&lt;TextRange&gt; index;
+  InMemoryIndexer&lt;TextRange&gt; indexer(index, normalizer);
+  indexer.index_document(0, UTF8PlainTextTokenizer("This is a document."));
+
+  auto expr = parse_query(normalizer, "document");
+  auto result = perform_search(index, *expr);
+  return result-&gt;size() == 1 ? 0 : 1;
+}</code></pre>
+<h4>Used by</h4>
+<ul>
+<li><a href="https://github.com/yhirose/culebra">Culebra</a>: programming language</li>
+</ul>
+</article>
+
+<article id="pl0-jit-compiler">
+<h2>pl0-jit-compiler</h2>
+<p class="lead">A tiny PL/0 JIT compiler in less than 900 LOC with LLVM and PEG parser</p>
+<p><a href="https://github.com/yhirose/pl0-jit-compiler">GitHub</a></p>
+<p>A compiler small enough to read in one sitting, showing the whole path from a grammar to native code.</p>
+<p>It uses cpp-peglib for parsing and LLVM for code generation, and handles nested procedures.</p>
+<pre><code>VAR x, squ;
+
+PROCEDURE square;
+BEGIN
+   squ := x * x
+END;
+
+BEGIN
+   x := 1;
+   WHILE x &lt;= 10 DO
+   BEGIN
+      CALL square;
+      ! squ;
+      x := x + 1
+   END
+END.</code></pre>
+</article>
+
+<article id="culebra">
+<h2>culebra</h2>
+<p class="lead">Culebra Programming Language</p>
+<p><a href="https://github.com/yhirose/culebra">GitHub</a> · <a href="https://yhirose.github.io/culebra/playground/">Playground</a></p>
+<p>A dynamically typed scripting language for scripts, command line tools, machine learning, desktop apps and games, in one executable with its tools included.</p>
+<p>The same source runs on a bytecode VM or an LLVM JIT, or builds into a standalone binary. It is pre-1.0 and under active development.</p>
+<pre><code>let people = [
+  { name: 'Taro', greeting: 'Konnichiwa' },
+  { name: 'John', greeting: 'Hello' },
+]
+
+for p in people.sorted_by(|p| p.name) {
+  println("{p.greeting}, {p.name}!")
+}</code></pre>
+</article>
+
+<article id="docs-gen">
+<h2>docs-gen</h2>
+<p class="lead">Zero-dependency static site generator for Markdown documentation</p>
+<p><a href="https://github.com/yhirose/docs-gen">GitHub</a> · <a href="https://yhirose.github.io/docs-gen/">Documentation</a></p>
+<p>Documentation sites often need a JavaScript toolchain and plugins. docs-gen turns Markdown into a site with a single tool.</p>
+<p>It has themes, live reload, syntax highlighting, search and multi-language support.</p>
+<pre><code>cargo install docs-gen
+docs-gen init my-docs
+docs-gen serve my-docs --open</code></pre>
+<h4>Used by</h4>
+<ul>
+<li><a href="https://yhirose.github.io/cpp-httplib/">cpp-httplib</a>: documentation site</li>
+</ul>
+</article>
+
+<article id="Retarget">
+<h2>Retarget</h2>
+<p class="lead">Use an old Mac as an external display for another Mac over a Thunderbolt cable</p>
+<p><a href="https://github.com/yhirose/retarget">GitHub</a> · <a href="https://github.com/yhirose/retarget/releases/latest/download/Retarget.dmg">Download</a> · <a href="https://youtu.be/f3q3dIJRJwA">Video</a></p>
+<p>An old iMac still has a good screen. Retarget puts it back to work as an external display for another Mac, over a Thunderbolt cable.</p>
+<p>The picture is sent uncompressed, and the old Mac's keyboard and mouse control your main Mac. Both Macs need macOS 13 or later.</p>
+</article>
+</div>
+</main>
 <section id="copyright">
 copyright &#169; 2026 yhirose. all rights reserved.
 </section>
 </div>
+<script>
+const links = [...document.querySelectorAll('nav > ul > li > a')];
+const arts = [...document.querySelectorAll('article')];
+const pane = document.querySelector('#detail');
+const narrow = matchMedia('(max-width: 700px)');
+function show() {
+  const id = location.hash.slice(1);
+  const current = arts.find(a => a.id === id) || (narrow.matches ? null : arts[0]);
+  for (const a of arts) {
+    const link = links.find(l => l.hash === '#' + a.id);
+    (narrow.matches ? link.parentNode : pane).append(a);
+    a.hidden = a !== current;
+    a === current ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current');
+  }
+}
+function reveal() { if (narrow.matches) document.querySelector('nav > ul > li > a[aria-current]')?.scrollIntoView(); }
+addEventListener('hashchange', () => { show(); pane.scrollTop = 0; reveal(); });
+addEventListener('load', reveal);
+narrow.addEventListener('change', show);
+show();
+</script>
 </body>
 </html>
